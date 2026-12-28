@@ -387,4 +387,5 @@ SmartBank demonstrates how AWS cloud services can be integrated to develop a ser
 
 The project provides practical experience with cloud computing, serverless architecture, database integration, API development and cloud security.
 
-Built using AWS Cloud Services.
+Built using AWS Cloud Services.#   c l o u d - b a s e d - s m a r t - b a n k i n g - f r a u d - d e t e c t i o n  
+ 
