@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101827" />
+  <title>SmartBank | Secure Banking</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">S</span><span>Smart<span class="brand-light">Bank</span></span></a>
+    <div class="top-actions">
+      <span id="connectionStatus" class="status-pill"><i></i> Not connected</span>
+      <button id="loginBtn" class="btn btn-outline">Login</button>
+      <button id="logoutBtn" class="btn btn-outline hidden">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">SECURE DIGITAL BANKING</p>
+        <h1>Banking made <span>smarter.</span></h1>
+        <p class="hero-copy">Manage your account, process transactions and monitor suspicious activity from one secure dashboard.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="hero-card"><span>SMARTBANK</span><strong>•••• •••• •••• 2048</strong><small>SECURE CUSTOMER PORTAL</small></div></div>
+    </section>
+
+    <section id="loginNotice" class="notice">
+      <div><strong>Welcome to SmartBank</strong><p>Login with your registered banking account to access the dashboard.</p></div>
+      <button id="heroLoginBtn" class="btn btn-primary">Login securely <span>→</span></button>
+    </section>
+
+    <section id="dashboard" class="hidden">
+      <div class="section-heading"><div><p class="eyebrow">OVERVIEW</p><h2>Your dashboard</h2></div><button id="refreshBtn" class="btn btn-outline">↻ Refresh</button></div>
+      <div class="summary-grid">
+        <article class="panel balance-panel"><div class="panel-top"><span>Account balance</span><span class="icon-chip">₹</span></div><p id="balanceValue" class="balance-value">₹ —</p><p id="balanceMeta" class="muted">Connect to load your account balance.</p></article>
+        <article class="panel"><div class="panel-top"><span>Account ID</span><span class="icon-chip">▤</span></div><p id="accountValue" class="metric-value">—</p><p class="muted">Authenticated customer account</p></article>
+        <article class="panel"><div class="panel-top"><span>Security status</span><span class="icon-chip green">✓</span></div><p class="metric-value">Protected</p><p class="muted">Fraud monitoring enabled</p></article>
+      </div>
+
+      <div class="content-grid">
+        <section class="panel form-panel">
+          <div class="panel-heading"><div><p class="eyebrow">MONEY MOVEMENT</p><h3>New transaction</h3></div><span class="tag">Secure API</span></div>
+          <form id="transactionForm">
+            <label for="accountId">Account ID</label>
+            <input id="accountId" name="accountId" value="CUST001" required />
+            <label for="amount">Transaction amount (₹)</label>
+            <input id="amount" name="amount" type="number" min="0.01" step="0.01" placeholder="Enter amount" required />
+            <label for="transactionType">Transaction type</label>
+            <select id="transactionType" name="transactionType"><option>UPI</option><option>ATM</option><option>NEFT</option><option>IMPS</option></select>
+            <label for="location">Transaction location</label>
+            <input id="location" name="location" placeholder="e.g. Pune" required />
+            <button class="btn btn-primary full-width" type="submit">Process transaction <span>→</span></button>
+          </form>
+          <p class="form-hint">Each request gets a unique transaction ID and idempotency key.</p>
+        </section>
+
+        <section class="panel security-panel">
+          <div class="panel-heading"><div><p class="eyebrow">REAL-TIME MONITORING</p><h3>Fraud detection</h3></div><span class="shield">◆</span></div>
+          <div class="security-banner"><span class="pulse"></span><div><strong>Monitoring active</strong><p>Transactions are checked by the fraud detection service.</p></div></div>
+          <div class="rule-row"><span>High-value transaction check</span><b>Active</b></div>
+          <div class="rule-row"><span>Unknown-location check</span><b>Active</b></div>
+          <div class="rule-row"><span>Duplicate request protection</span><b>Active</b></div>
+          <div id="resultBox" class="result-box muted">Transaction results and fraud alerts will appear here.</div>
+        </section>
+      </div>
+      <section class="panel activity-panel">
+        <div class="panel-heading"><div><p class="eyebrow">LATEST RESPONSE</p><h3>Transaction activity</h3></div></div>
+        <pre id="activityOutput">No transaction submitted yet.</pre>
+      </section>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <footer><span>© 2026 SmartBank Project</span><span>Cloud-Based Smart Banking &amp; Real-Time Financial Fraud Detection</span></footer>
+  </main>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

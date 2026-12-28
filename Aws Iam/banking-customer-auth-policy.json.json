@@ -1,0 +1,16 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:Query"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:ap-south-1:ACCOUNT_ID:table/customer",
+        "arn:aws:dynamodb:ap-south-1:ACCOUNT_ID:table/customer/index/cognito-index"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:GetItem",
+        "dynamodb:Query"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:ap-south-1:ACCOUNT_ID:table/accounts",
+        "arn:aws:dynamodb:ap-south-1:ACCOUNT_ID:table/accounts/index/customer-id-index"
+      ]
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:TransactWriteItems"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:ap-south-1:ACCOUNT_ID:table/accounts",
+        "arn:aws:dynamodb:ap-south-1:ACCOUNT_ID:table/transaction",
+        "arn:aws:dynamodb:ap-south-1:ACCOUNT_ID:table/fraudalerts",
+        "arn:aws:dynamodb:ap-south-1:ACCOUNT_ID:table/idempotrncy"
+      ]
+    }
+  ]
+}
